@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TikTok sign-in return</title>
+</head>
+<body>
+<p id="message"></p>
+<a id="continue" hidden>Continue on this laptop</a>
+<script>
+const message = document.getElementById('message');
+if (location.search) {
+  // Facts 13, 17: forward the callback query to the local listener.
+  const target = 'http://127.0.0.1:8765/tiktok/callback' + location.search;
+  const link = document.getElementById('continue');
+  link.href = target;
+  link.hidden = false;
+  const query = new URLSearchParams(location.search);
+  message.textContent = [query.get('error'), query.get('error_description')].filter(Boolean).join(': ');
+  location.replace(target);
+} else {
+  message.textContent = 'This page is the sign-in return page for a private TikTok test app. Nothing to do here.';
+}
+</script>
+</body>
+</html>

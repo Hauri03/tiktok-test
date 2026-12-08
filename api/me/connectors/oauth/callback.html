@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TikTok sign-in return (Agent K local test)</title>
+</head>
+<body>
+<p id="message"></p>
+<a id="continue" hidden>Continue on this laptop</a>
+<script>
+const message = document.getElementById('message');
+if (location.search) {
+  // Forward the callback query to the local Agent K test run on this laptop.
+  const target = 'http://127.0.0.1:3399/tiktok-test/api/me/connectors/oauth/callback' + location.search;
+  const link = document.getElementById('continue');
+  link.href = target;
+  link.hidden = false;
+  const query = new URLSearchParams(location.search);
+  message.textContent = [query.get('error'), query.get('error_description')].filter(Boolean).join(': ');
+  location.replace(target);
+} else {
+  message.textContent = 'This page is the sign-in return page for a private TikTok test app. Nothing to do here.';
+}
+</script>
+</body>
+</html>
